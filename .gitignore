@@ -1,0 +1,25 @@
+# Rust
+/target
+**/target
+apps/desktop/src-tauri/gen/
+
+# Release binaries (distributed via GitHub Releases, never committed)
+/release
+release/
+
+# Node / Frontend
+node_modules/
+apps/desktop/dist/
+apps/desktop/node_modules/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+/release/
+/build.log
+.DS_Store

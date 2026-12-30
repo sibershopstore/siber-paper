@@ -1,0 +1,722 @@
+/* ==========================================================================
+   Siber Paper for macOS
+   Loaded after styles.css. Every rule is scoped to [data-platform="macos"],
+   so Windows, Linux and Android keep the shared look.
+   ========================================================================== */
+
+:root[data-platform="macos"] {
+  --bg-chrome: #2a2a2c;
+  --bg-panel: #232325;
+  --bg-panel-elevated: #3a3a3c;
+  --bg-panel-hover: rgba(255, 255, 255, 0.07);
+  --bg-panel-active: rgba(255, 255, 255, 0.12);
+  --bg-hover: rgba(255, 255, 255, 0.07);
+  --bg-canvas: #1c1c1e;
+  --bg-card: #2a2a2c;
+  --bg-card-elevated: #323234;
+  --bg-input: rgba(255, 255, 255, 0.06);
+  --bg-floating: rgba(44, 44, 46, 0.88);
+  --bg-kbd: transparent;
+  --bg-backdrop: rgba(0, 0, 0, 0.42);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --specular: none;
+  --specular-strong: none;
+  --text: #f5f5f7;
+  --text-secondary: #dcdce0;
+  --text-muted: #a1a1a6;
+  --text-faint: #86868b;
+  --blue: #0a7aff;
+  --blue-hover: #2b8cff;
+  --blue-soft: rgba(10, 122, 255, 0.24);
+  --blue-border: rgba(10, 122, 255, 0.5);
+  --accent: #0a7aff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --shadow-page: 0 2px 14px rgba(0, 0, 0, 0.45);
+  --mac-traffic-lights: 84px;
+}
+
+:root[data-platform="macos"][data-theme="light"] {
+  --bg-chrome: #f6f6f6;
+  --bg-panel: #f0f0f2;
+  --bg-panel-elevated: #ffffff;
+  --bg-panel-hover: rgba(0, 0, 0, 0.05);
+  --bg-panel-active: rgba(0, 0, 0, 0.09);
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-canvas: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f5f5f7;
+  --bg-input: #ffffff;
+  --bg-floating: rgba(250, 250, 250, 0.9);
+  --bg-backdrop: rgba(0, 0, 0, 0.22);
+  --border: rgba(0, 0, 0, 0.13);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --text: #1d1d1f;
+  --text-secondary: #333336;
+  --text-muted: #66666b;
+  --text-faint: #76767b;
+  --blue: #006ee6;
+  --blue-hover: #0062cc;
+  --blue-soft: rgba(0, 110, 230, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.24);
+  --shadow-page: 0 1px 10px rgba(0, 0, 0, 0.18);
+}
+
+[data-platform="macos"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-platform="macos"] :is(input, textarea, [contenteditable="true"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+[data-platform="macos"] :is(button, select, label, .doc-tab, .recent-row, .recent-grid-card) {
+  cursor: default;
+}
+
+[data-platform="macos"] :is(button, select, .doc-tab):focus-visible {
+  outline: 3px solid var(--blue-border);
+  outline-offset: 1px;
+}
+
+[data-platform="macos"] kbd,
+[data-platform="macos"] .kbd {
+  border: none;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Shortcut hints on filled buttons follow the button's own text color. */
+[data-platform="macos"] .btn-primary kbd {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* ================= UNIFIED TITLE BAR ================= */
+/* Menu, language, shortcuts and theme live in the menu bar and in Settings. */
+[data-platform="macos"] .chrome-menu,
+[data-platform="macos"] .chrome-in-menu,
+[data-platform="macos"] .chrome-right > .lang-select,
+[data-platform="macos"] .settings-tray-only {
+  display: none;
+}
+
+[data-platform="macos"] .chrome-bar {
+  height: 48px;
+  padding-inline: 12px;
+  /* The traffic lights stay on the left in right-to-left languages too. */
+  padding-left: var(--mac-traffic-lights);
+}
+
+[data-platform="macos"][data-fullscreen="true"] .chrome-bar {
+  padding-left: 12px;
+}
+
+[data-platform="macos"] .chrome-left {
+  gap: 4px;
+}
+
+[data-platform="macos"] .chrome-left > .chrome-btn {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+[data-platform="macos"] .chrome-left > .chrome-btn > span {
+  display: none;
+}
+
+[data-platform="macos"] .chrome-left > .chrome-btn svg {
+  stroke: currentColor;
+}
+
+[data-platform="macos"] .chrome-left > .chrome-btn:hover {
+  background: var(--bg-panel-hover);
+  color: var(--text);
+}
+
+[data-platform="macos"] .chrome-left > .chrome-btn.active {
+  background: var(--bg-panel-active);
+  color: var(--text);
+}
+
+[data-platform="macos"] .spaces-pill {
+  order: 1;
+}
+
+[data-platform="macos"] .doc-tabs {
+  order: 2;
+  margin-inline-start: 8px;
+  scrollbar-width: none;
+}
+
+[data-platform="macos"] .doc-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+[data-platform="macos"] .chrome-create {
+  order: 3;
+}
+
+[data-platform="macos"] .doc-tab {
+  height: 28px;
+  min-width: 96px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+}
+
+[data-platform="macos"] .doc-tab > :first-child:not(.doc-tab-name) {
+  display: none !important;
+}
+
+[data-platform="macos"] .doc-tab-name {
+  flex: 1;
+}
+
+[data-platform="macos"] .doc-tab:hover {
+  background: var(--bg-panel-hover);
+}
+
+[data-platform="macos"] .doc-tab.active {
+  background: var(--bg-panel-active);
+  box-shadow: none;
+}
+
+[data-platform="macos"] .doc-tab.dragging {
+  background: var(--bg-panel-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+/* Beats the flat active tab above. */
+[data-platform="macos"] .doc-tab.drop-before {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+[data-platform="macos"] .doc-tab.drop-after,
+[data-platform="macos"][dir="rtl"] .doc-tab.drop-before {
+  box-shadow: inset -3px 0 0 var(--blue);
+}
+
+[data-platform="macos"][dir="rtl"] .doc-tab.drop-after {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+[data-platform="macos"] .chrome-search {
+  width: 190px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bg-input);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+[data-platform="macos"] .chrome-search kbd {
+  margin-inline-start: auto;
+}
+
+[data-platform="macos"] .rail-btn {
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* ================= CONTROLS ================= */
+[data-platform="macos"] .btn {
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-platform="macos"] .btn-sm {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+[data-platform="macos"] .btn-primary {
+  box-shadow: none;
+}
+
+[data-platform="macos"] .btn-ghost,
+[data-platform="macos"] .btn-danger {
+  box-shadow: none;
+}
+
+[data-platform="macos"] input:is([type="checkbox"], [type="radio"], [type="range"]) {
+  accent-color: var(--blue);
+}
+
+[data-platform="macos"] :is(.input, .textarea, .select) {
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+[data-platform="macos"] .select {
+  background: var(--bg-panel-elevated);
+}
+
+/* ================= SIDEBARS ================= */
+[data-platform="macos"] .home-sidebar {
+  padding: 10px;
+  gap: 8px;
+}
+
+/* The app name is already in the menu bar. */
+[data-platform="macos"] .brand-row {
+  display: none;
+}
+
+[data-platform="macos"] .search-box input {
+  height: 28px;
+  border-radius: 6px;
+}
+
+[data-platform="macos"] .nav-section-title {
+  padding: 10px 8px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-platform="macos"] :is(.nav-item, .tool-row) {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 5px 8px;
+  gap: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+[data-platform="macos"] :is(.nav-item, .tool-row).active {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+[data-platform="macos"] :is(.nav-item, .tool-row).active svg {
+  stroke: currentColor;
+}
+
+[data-platform="macos"] .tool-row.active div {
+  color: inherit !important;
+}
+
+[data-platform="macos"] .nav-item.active .nav-item-badge {
+  background: transparent;
+  color: inherit;
+}
+
+[data-platform="macos"] .nav-item-badge {
+  background: transparent;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+[data-platform="macos"] .sidebar-resizer {
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+/* One visible hairline, with a wider area to grab. */
+[data-platform="macos"] .sidebar-resizer::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+
+[data-platform="macos"] .sidebar-resizer::after {
+  display: none;
+}
+
+[data-platform="macos"] .sidebar-resizer:is(:hover, .dragging) {
+  background: var(--blue);
+}
+
+/* ================= HOME ================= */
+[data-platform="macos"] .home-main {
+  padding: 24px 28px 32px;
+}
+
+[data-platform="macos"] .home-inner {
+  max-width: 1180px;
+}
+
+[data-platform="macos"] .hero-banner {
+  padding: 0;
+  gap: 16px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+[data-platform="macos"] .hero-banner::before {
+  display: none;
+}
+
+[data-platform="macos"] .hero-title {
+  text-align: start;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: none;
+}
+
+[data-platform="macos"] .hero-card {
+  padding: 16px;
+  padding-inline-end: 104px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-card-elevated);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-platform="macos"] .hero-card:hover {
+  transform: none;
+}
+
+[data-platform="macos"] .hero-card-art {
+  top: 16px;
+  transform: none;
+  width: 80px;
+  height: 62px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
+}
+
+[data-platform="macos"] .hero-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+[data-platform="macos"] .hero-card p {
+  color: var(--text-muted);
+}
+
+[data-platform="macos"] .hero-card-actions {
+  margin-inline-end: -88px;
+}
+
+[data-platform="macos"] .hero-card .btn:not(.btn-primary),
+[data-platform="macos"] .hero-card .btn:not(.btn-primary):hover {
+  background: var(--bg-panel-elevated);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-platform="macos"] .home-grid {
+  gap: 28px;
+  margin-top: 28px;
+}
+
+[data-platform="macos"] .home-left-col {
+  gap: 28px;
+}
+
+[data-platform="macos"] .home-panel {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-platform="macos"] .home-panel-header h2 {
+  font-weight: 600;
+}
+
+[data-platform="macos"] .suggested-tile {
+  padding: 12px 8px;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-card-elevated);
+  font-weight: 500;
+}
+
+[data-platform="macos"] .suggested-tile:hover {
+  background: var(--bg-panel-active);
+  box-shadow: none;
+  transform: none;
+}
+
+[data-platform="macos"] .suggested-tile .tile-icon {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+}
+
+[data-platform="macos"] .tpl-cat-pill {
+  border-color: transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+
+[data-platform="macos"] .tpl-cat-pill:hover {
+  border-color: transparent;
+  background: var(--bg-panel-hover);
+}
+
+[data-platform="macos"] .tpl-cat-pill.active {
+  background: var(--bg-panel-active);
+  color: var(--text);
+}
+
+[data-platform="macos"] .recent-header-row {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The star button in the same row already shows this. */
+[data-platform="macos"] .recent-row .starred-pill {
+  display: none;
+}
+
+/* ================= DOCUMENT ================= */
+[data-platform="macos"] .studio-subbar {
+  height: 42px;
+  padding: 0 12px;
+  background: var(--bg-chrome);
+}
+
+[data-platform="macos"] .subbar-tabs {
+  height: 28px;
+  gap: 0;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--bg-panel-active);
+}
+
+[data-platform="macos"] .subbar-tab,
+[data-platform="macos"] .subbar-tab.active {
+  height: 24px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-platform="macos"] .subbar-tab.active {
+  background: var(--bg-panel-elevated);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+[data-platform="macos"][data-theme="dark"] .subbar-tab.active {
+  background: #636366;
+}
+
+[data-platform="macos"] .find-inline {
+  height: 28px;
+  border-radius: 6px;
+}
+
+[data-platform="macos"] .subbar-right > :is(.btn, .summary-pill-btn) {
+  height: 28px;
+}
+
+[data-platform="macos"] .summary-pill-btn {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-panel-elevated);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-platform="macos"] .drawer-header {
+  padding: 10px 14px;
+  gap: 8px;
+  border-bottom: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The segmented control right above already names this panel. */
+[data-platform="macos"] .drawer-header > span:first-child:not(:only-child) {
+  display: none;
+}
+
+[data-platform="macos"] .drawer-header > span + div {
+  flex: 1;
+  justify-content: space-between;
+}
+
+[data-platform="macos"] .drawer-scroll {
+  padding: 4px 8px 12px;
+  gap: 0;
+}
+
+[data-platform="macos"] .canvas-area,
+[data-platform="macos"] .organize-overlay {
+  background: #1c1c1e;
+}
+
+[data-platform="macos"][data-theme="light"] .canvas-area,
+[data-platform="macos"][data-theme="light"] .organize-overlay {
+  background: #e3e3e6;
+}
+
+/* Every action here is also in the toolbar, the sidebar and the Tools menu. */
+[data-platform="macos"] .bottom-pill {
+  display: none;
+}
+
+[data-platform="macos"] .viewer-scroll {
+  padding-bottom: 32px;
+}
+
+[data-platform="macos"] .floating-quick-bar {
+  padding: 4px;
+  gap: 2px;
+  border-radius: 10px;
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+}
+
+[data-platform="macos"] .quick-tool-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+[data-platform="macos"] .quick-tool-btn.active {
+  box-shadow: none;
+}
+
+[data-platform="macos"] .quick-tool-btn.active svg {
+  stroke: currentColor;
+}
+
+[data-platform="macos"] .right-rail {
+  background: var(--bg-panel);
+}
+
+[data-platform="macos"] .status-bar {
+  height: 24px;
+  font-size: 11px;
+}
+
+[data-platform="macos"] .status-ok {
+  color: var(--text-muted);
+}
+
+/* Minimum window width: keep the whole toolbar reachable. */
+@media (max-width: 1180px) {
+  [data-platform="macos"] .chrome-search {
+    width: 120px;
+  }
+
+  [data-platform="macos"] .subbar-tab,
+  [data-platform="macos"] .subbar-tab.active {
+    padding: 0 8px;
+  }
+
+  [data-platform="macos"] .summary-pill-btn {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  [data-platform="macos"] .studio-subbar,
+  [data-platform="macos"] .subbar-right {
+    gap: 4px;
+  }
+
+  [data-platform="macos"] .find-inline {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  [data-platform="macos"] .find-inline input {
+    width: 70px;
+    min-width: 0;
+  }
+}
+
+/* A short window has to fit the whole right rail. */
+@media (max-height: 760px) {
+  [data-platform="macos"] .right-rail {
+    overflow-y: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  [data-platform="macos"] .right-rail .rail-group {
+    gap: 0;
+  }
+
+  [data-platform="macos"] .right-rail .rail-btn {
+    height: 26px;
+    flex-shrink: 0;
+  }
+}
+
+/* ================= SHEETS, MENUS, SETTINGS ================= */
+[data-platform="macos"] .modal {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+[data-platform="macos"] .modal-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-platform="macos"] .settings-tabs {
+  border-inline-end: none;
+}
+
+[data-platform="macos"] .settings-tab {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+[data-platform="macos"] .settings-tab.active {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-platform="macos"] * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

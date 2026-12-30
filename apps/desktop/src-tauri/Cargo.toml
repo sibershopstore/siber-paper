@@ -1,0 +1,38 @@
+[package]
+name = "siber-paper-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Siber Paper — Free, fast, 100% offline PDF editor built in Rust"
+
+[lib]
+name = "siber_paper_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+pdf-core = { workspace = true, features = ["ocr"] }
+tauri = { version = "2.13", features = [] }
+tauri-plugin-dialog = "2.9"
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+url = "2"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2.5"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json", "stream"] }
+sha2 = "0.11"
+futures-util = "0.3"
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
+image.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSWorkspace", "objc2-uniform-type-identifiers"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSBundle", "NSError", "NSString", "NSURL"] }
+objc2-uniform-type-identifiers = { version = "0.3", default-features = false, features = ["std", "UTType"] }
